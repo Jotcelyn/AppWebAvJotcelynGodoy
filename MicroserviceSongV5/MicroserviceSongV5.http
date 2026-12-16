@@ -1,0 +1,42 @@
+@MicroserviceSongV5_HostAddress = http://localhost:5026
+
+### 1) List every song -> 200
+GET {{MicroserviceSongV5_HostAddress}}/api/songs
+Accept: application/json
+
+### 2) Get one song -> 200 (or 404 if the ID does not exist)
+GET {{MicroserviceSongV5_HostAddress}}/api/songs/1
+Accept: application/json
+
+### 3) Create a song -> 201 Created + Location header
+POST {{MicroserviceSongV5_HostAddress}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody",
+  "songPath": "/music/queen/bohemian-rhapsody.mp3",
+  "plays": 0
+}
+
+### 4) Update a song -> 204 No Content
+PUT {{MicroserviceSongV5_HostAddress}}/api/songs/1
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody (Remastered)",
+  "songPath": "/music/queen/bohemian-rhapsody-remastered.mp3",
+  "plays": 12
+}
+
+### 5) Delete a song -> 204 No Content
+DELETE {{MicroserviceSongV5_HostAddress}}/api/songs/1
+
+### 6) Invalid create -> 400 ValidationProblemDetails
+POST {{MicroserviceSongV5_HostAddress}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "",
+  "songPath": "/music/invalid.mp3",
+  "plays": -5
+}
