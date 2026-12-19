@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/MicroserviceSongControllerV5_NET10_Controllers/">
+    <Project Path="MicroserviceSongControllerV5/MicroserviceSongControllerV5.csproj" />
+  </Folder>
   <Folder Name="/MicroserviceSongV5_NET10_MinimalApi/">
     <Project Path="MicroserviceSongV5/MicroserviceSongV5.csproj" />
   </Folder>

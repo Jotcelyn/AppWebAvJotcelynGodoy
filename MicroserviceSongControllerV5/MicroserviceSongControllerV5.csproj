@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Enables `dotnet user-secrets` so the SQL password never has to live in appsettings.json on dev machines. -->
+    <UserSecretsId>0b6f1a52-6a0e-4c3b-9c03-2f8f3c8f4f11</UserSecretsId>
+    <!-- Generates XML docs consumed by Swashbuckle (Swagger UI descriptions). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Do not warn about missing XML comments on every public member. -->
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Design-time only (scaffolding / migrations). PrivateAssets keeps it out of published output. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+  </ItemGroup>
+
+</Project>

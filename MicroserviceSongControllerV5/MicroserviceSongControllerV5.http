@@ -1,0 +1,32 @@
+@MicroserviceSongControllerV5_HostAddress = http://localhost:5050
+
+### List all songs
+GET {{MicroserviceSongControllerV5_HostAddress}}/api/songs
+Accept: application/json
+
+### Get one song (404 when it does not exist)
+GET {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1
+Accept: application/json
+
+### Create a song (201 + Location header)
+POST {{MicroserviceSongControllerV5_HostAddress}}/api/songs
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody",
+  "songPath": "/music/queen/bohemian-rhapsody.mp3",
+  "plays": 0
+}
+
+### Update a song (204)
+PUT {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1
+Content-Type: application/json
+
+{
+  "songName": "Bohemian Rhapsody (Remastered)",
+  "songPath": "/music/queen/bohemian-rhapsody-remastered.mp3",
+  "plays": 12
+}
+
+### Delete a song (204)
+DELETE {{MicroserviceSongControllerV5_HostAddress}}/api/songs/1
